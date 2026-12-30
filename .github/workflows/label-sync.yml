@@ -7,7 +7,10 @@ on:
 
 jobs:
   label-sync:
-    runs-on: ubuntu-latest
+    runs-on: >-
+      ${{ github.repository_owner == 'brixion' && github.event.repository.private &&
+          contains(fromJSON('["schedule","workflow_dispatch","repository_dispatch"]'),
+                   github.event_name) && 'brixion-runners' || 'ubuntu-latest' }}
     steps:
       - name: Determine repository type from custom properties
         id: determine-type
